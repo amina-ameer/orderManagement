@@ -1,0 +1,33 @@
+@if (!customer){
+<div class="loading-state">
+    <mat-spinner diameter="36"></mat-spinner>
+</div>
+}
+@else {
+<app-page-header title="{{customer.fullName}}" [subtitle]="'View customer details'" [showBack]="true"></app-page-header>
+<mat-card class="detail-card">
+    <div class="detail-grid">
+        <div class="detail-field">
+            <span class="label">Full Name</span>
+            <span class="value">{{ customer.fullName }}</span>
+        </div>
+        <div class="detail-field">
+            <span class="label">Email</span>
+            <span class="value">{{ customer.email }}</span>
+        </div>
+        <div class="detail-field">
+            <span class="label">Phone</span>
+            <span class="value">{{ customer.phone || '—' }}</span>
+        </div>
+        <div class="detail-field">
+            <span class="label">Created Date</span>
+            <span class="value">{{ customer.createdDate | date: 'medium' }}</span>
+        </div>
+        <div class="detail-field full-span">
+            <span class="label">Address</span>
+            <span class="value">{{ customer.address || '—' }}</span>
+        </div>
+    </div>
+
+</mat-card>
+}

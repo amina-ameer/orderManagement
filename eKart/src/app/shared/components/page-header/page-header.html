@@ -1,5 +1,10 @@
 <div class="page-header-container">
     <div class="page-header-title">
+        @if (showBack) {
+        <button mat-icon-button type="button" (click)="goBack()" aria-label="Go back">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+        }
         <div>
             <h1>{{ title }}</h1>
             @if (subtitle) {

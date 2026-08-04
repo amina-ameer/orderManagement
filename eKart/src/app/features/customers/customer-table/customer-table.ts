@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
 import { CustomerService } from '../../../core/services/customer.service';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { Customer } from '../../../core/models/customer.model';
@@ -29,7 +29,7 @@ import { RouterModule } from '@angular/router';
   styleUrl: './customer-table.scss',
 })
 export class CustomerTable {
-  constructor(private customerService: CustomerService) {}
+  constructor(private customerService: CustomerService,private cdr: ChangeDetectorRef) {}
   displayedColumns = ['fullName', 'email', 'phone', 'createdDate', 'actions'];
   dataSource = new MatTableDataSource<Customer>([]);
   loading :boolean = false;
@@ -41,6 +41,7 @@ export class CustomerTable {
     this.loading = true;
     this.customerService.getAllCustomers().subscribe((customers: any) => {
       this.dataSource.data = customers as Customer[];
+      this.cdr.markForCheck();
       //this.dataSource.data = []
       //console.log('Fetched customers:', this.dataSource);
       this.loading = false;

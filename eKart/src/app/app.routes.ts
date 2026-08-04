@@ -14,7 +14,15 @@ export const routes: Routes = [
   {
     path: 'customers/new',
     loadComponent: () =>
-        import('./features/customers/cutomer-form/cutomer-form').then((m)=>m.CutomerForm)
+        import('./features/customers/cutomer-form/cutomer-form').then((m) => m.CutomerForm),
+  },
+  {
+    path: 'customers/:id',
+    loadComponent: () =>
+      import('./features/customers/view-customer-details/view-customer-details').then(
+        (m) => m.ViewCustomerDetails
+      ),
+    title: 'Customer Details · Order Management'
   },
     { path: '**', redirectTo: 'dashboard' }
 ];

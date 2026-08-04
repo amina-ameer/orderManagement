@@ -13,7 +13,11 @@ export class CustomerService {
     createCustomer(customer: any) {
         return this.http.post('api/customers', customer).pipe(catchError(this.handleError));
     }
-    
+
+    getCustomerById(id: string) {
+        return this.http.get(`api/customers/${id}`).pipe(catchError(this.handleError));
+    }
+
     private handleError(error: any) {
         console.error('Error fetching customers:', error);
         return throwError(() => new Error('Failed to fetch customers'));
