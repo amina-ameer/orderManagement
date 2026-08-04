@@ -6,5 +6,10 @@ export const routes: Routes = [
         path: 'dashboard',
         loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard),
     },
+    {
+    path: 'customers',
+    loadComponent: () =>
+      import('./features/customers/customer-table/customer-table').then((m) => m.CustomerTable),
+  },
     { path: '**', redirectTo: 'dashboard' }
 ];
