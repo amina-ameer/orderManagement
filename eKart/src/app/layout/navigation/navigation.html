@@ -1,0 +1,25 @@
+<mat-sidenav-container class="sidenav-container">
+    <mat-sidenav #sidenav class="main-sidenav" mode="side" [(opened)]="opened" (opened)="events.push('open!')"
+        (closed)="events.push('close!')">
+        <mat-nav-list>
+            @for (link of navLinks; track link.path) {
+            <a mat-list-item [routerLink]="link.path" routerLinkActive="active-link">
+                <mat-icon matListItemIcon>{{ link.icon }}</mat-icon>
+                <span matListItemTitle>{{ link.label }}</span>
+            </a>
+            }
+        </mat-nav-list>
+    </mat-sidenav>
+    <mat-sidenav-content>
+        <mat-toolbar color="primary" class="toolbar">
+            <button matIconButton class="example-icon" aria-label="Example icon-button with menu icon"
+                (click)="sidenav.toggle()">
+                <mat-icon class="brand-icon">shopping_bag</mat-icon>
+            </button>
+            <span class="toolbar-title">Order Management System</span>
+        </mat-toolbar>
+         <main class="main-container">
+      <router-outlet></router-outlet>
+    </main>
+    </mat-sidenav-content>
+</mat-sidenav-container>
