@@ -10,6 +10,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { CommonModule } from '@angular/common';
 import { PageHeader } from '../../../shared/components/page-header/page-header';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-customer-table',
@@ -21,6 +22,7 @@ import { PageHeader } from '../../../shared/components/page-header/page-header';
     MatIconModule,
     MatCardModule,
     MatProgressSpinnerModule,
+    RouterModule,
     PageHeader
 ],
   templateUrl: './customer-table.html',

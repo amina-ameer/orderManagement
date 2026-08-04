@@ -11,5 +11,10 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/customers/customer-table/customer-table').then((m) => m.CustomerTable),
   },
+  {
+    path: 'customers/new',
+    loadComponent: () =>
+        import('./features/customers/cutomer-form/cutomer-form').then((m)=>m.CutomerForm)
+  },
     { path: '**', redirectTo: 'dashboard' }
 ];

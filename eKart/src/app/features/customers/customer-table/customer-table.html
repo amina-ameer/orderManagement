@@ -41,7 +41,10 @@
         <ng-container matColumnDef="actions">
           <th mat-header-cell *matHeaderCellDef mat-sort-header>Actions</th>
           <td mat-cell *matCellDef="let c">
-            <a mat-icon-button color="primary" routerLink="/customers/new">
+            <a mat-icon-button color="primary" routerLink="/customers/{{ c.id }}">
+              <mat-icon>visibility</mat-icon>
+            </a>
+            <a mat-icon-button color="primary" routerLink="/customers/{{ c.id }}/edit">
               <mat-icon>edit</mat-icon>
             </a>
           </td>
