@@ -34,12 +34,9 @@ export class ViewOrderDetails implements OnInit {
 
   ngOnInit() {
     const id = this.route.snapshot.paramMap.get('id')!;
-    console.log('Fetching order details for ID:', id);
     this.orderService.getOrderById(id).subscribe((order: any) => {
-      console.log('Fetched order details:', order);
       this.order = order;
       this.cdr.markForCheck();
-      console.log('Order details set in component:', this.order);
     });
   }
 }

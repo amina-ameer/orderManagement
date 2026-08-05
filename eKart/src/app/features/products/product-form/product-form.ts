@@ -64,7 +64,6 @@ export class ProductForm implements OnInit {
 
    onSubmit() {
       if (this.productForm.valid) {
-        console.log('Form submitted with values:', this.productForm.value);
         const newProduct:Product = {...this.productForm.value, id: this.generateUniqueId(), createdDate: new Date().toISOString() } as Product;
         this.isEditMode ? this.updateProduct(this.productId,this.productForm.value) : this.createProduct(newProduct);
       }
@@ -73,7 +72,6 @@ export class ProductForm implements OnInit {
     createProduct(product: Product) {
         this.productService.createProduct(product).subscribe({
           next: (response) => {
-            console.log('Product created successfully:', response);
             this.router.navigate(['/products']);
           },
           error: (error) => {
@@ -85,7 +83,6 @@ export class ProductForm implements OnInit {
       updateProduct(id: string|null, product: any) {
         this.productService.updateProduct({ ...product, id, createdDate: this.createDate }).subscribe({
           next: (response) => {
-            console.log('Product updated successfully:', response);
             this.router.navigate(['/products']);
           },
           error: (error) => {

@@ -8,7 +8,6 @@ import { OrderService } from '../../../core/services/order.service';
 import { Customer } from '../../../core/models/customer.model';
 import { Product } from '../../../core/models/product.model';
 import { OrderStatus } from '../../../core/models/order.model';
-import { PageHeader } from '../../../shared/components/page-header/page-header';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -37,7 +36,6 @@ const STATUSES: OrderStatus[] = ['Pending', 'Processing', 'Shipped', 'Delivered'
     MatProgressSpinnerModule,
     MatSnackBarModule,
     MatDividerModule,
-    PageHeader
   ],
   templateUrl: './order-form.html',
   styleUrl: './order-form.scss',
@@ -131,11 +129,8 @@ export class OrderForm implements OnInit {
         shippingAddress: formValue.shippingAddress,
         items: orderItems
       };
-
-      console.log('Order submitted:', orderData);
       this.orderService.createOrder(orderData).subscribe({
         next: (response) => {
-          console.log('Order created successfully:', response);
           this.router.navigate(['/orders']);
         },
         error: (error) => {

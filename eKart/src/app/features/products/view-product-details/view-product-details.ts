@@ -23,14 +23,12 @@ export class ViewProductDetails {
 
   ngOnInit() {
     const id = this.route.snapshot.paramMap.get('id')!;
-    console.log('Fetching product details for ID:', id);
     this.productService.getProductById(id).subscribe((product: any) => {
-      console.log('Fetched product details:', product);
       this.product = product;
       this.cdr.markForCheck();
-      console.log('Product details set in component:', this.product);
     });
   }
+  
   stockClass(qty: number): string {
     if (qty === 0) return 'out-of-stock';
     if (qty <= 10) return 'low-stock';

@@ -24,12 +24,9 @@ export class ViewCustomerDetails implements OnInit {
 
   ngOnInit() {
     const id = this.route.snapshot.paramMap.get('id')!;
-    console.log('Fetching customer details for ID:', id);
     this.customerService.getCustomerById(id).subscribe((customer: any) => {
-      console.log('Fetched customer details:', customer);
       this.customer = customer;
       this.cdr.markForCheck();
-      console.log('Customer details set in component:', this.customer);
     });
   }
 }

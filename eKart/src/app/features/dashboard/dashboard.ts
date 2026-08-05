@@ -45,14 +45,6 @@ export class Dashboard implements OnInit {
       this.totalOrders = orderList.length;
       this.cdr.markForCheck();
       this.isLoading = false;
-      console.log(
-        'Dashboard initialized with totals - Customers:',
-        this.totalCustomers,
-        'Products:',
-        this.totalProducts,
-        'Orders:',
-        this.totalOrders
-      );
     });
   }
 }

@@ -56,7 +56,6 @@ export class CutomerForm implements OnInit {
 
   onSubmit() {
     if (this.form.valid) {
-      console.log('Form submitted with values:', this.form.value);
       const newCustomer:Customer = {...this.form.value, id: this.generateUniqueId(), createdDate: new Date().toISOString() } as Customer;
       this.isEditMode ? this.updateCustomer(this.customerId,this.form.value) : this.createCustomer(newCustomer);
     }
@@ -65,7 +64,6 @@ export class CutomerForm implements OnInit {
   createCustomer(customer: Customer) {
     this.customerService.createCustomer(customer).subscribe({
       next: (response) => {
-        console.log('Customer created successfully:', response);
        this.router.navigate(['/customers']);
       },
       error: (error) => {

@@ -43,7 +43,6 @@ export class CustomerTable implements OnInit, AfterViewInit {
       this.dataSource.data = customers as Customer[];
       this.cdr.markForCheck();
       //this.dataSource.data = []
-      //console.log('Fetched customers:', this.dataSource);
       this.loading = false;
     });
   }
