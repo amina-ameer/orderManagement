@@ -33,5 +33,15 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/products/products-table/products-table').then((m) => m.ProductsTable),
   },
+  {
+    path: 'products/new',
+    loadComponent: () =>
+        import('./features/products/product-form/product-form').then((m) => m.ProductForm),
+  },
+  {
+    path: 'products/:id/edit',
+    loadComponent: () =>
+        import('./features/products/product-form/product-form').then((m) => m.ProductForm),
+  },
     { path: '**', redirectTo: 'dashboard' }
 ];

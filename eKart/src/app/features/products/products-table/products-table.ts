@@ -31,7 +31,7 @@ import { CommonModule } from '@angular/common';
 export class ProductsTable {
   constructor(private productService: ProductService,private cdr: ChangeDetectorRef) {}
 
-  displayedColumns = ['name', 'sku', 'price', 'stockQuantity'];
+  displayedColumns = ['name', 'sku', 'price', 'stockQuantity','actions'];
   dataSource = new MatTableDataSource<Product>([]);
   loading :boolean = false;
 

@@ -2,6 +2,7 @@ import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { throwError } from "rxjs/internal/observable/throwError";
 import { catchError } from "rxjs/internal/operators/catchError";
+import { Product } from "../models/product.model";
 
 @Injectable({ providedIn: 'root' })
 
@@ -10,6 +11,18 @@ export class ProductService {
 
     getAllProducts() {
         return this.http.get('api/products').pipe(catchError(this.handleError));
+    }
+
+    createProduct(product: Product) {
+        return this.http.post('api/products', product).pipe(catchError(this.handleError));
+    }
+
+    updateProduct(product: Product) {
+        return this.http.put(`api/products/${product.id}`, product).pipe(catchError(this.handleError));
+    }
+    
+    getProductById(id: string) {
+        return this.http.get(`api/products/${id}`).pipe(catchError(this.handleError));
     }
 
     private handleError(error: any) {

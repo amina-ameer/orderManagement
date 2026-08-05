@@ -1,0 +1,72 @@
+<mat-card class="form-card">
+    <mat-card-title>{{isEditMode ? 'Edit' : 'Add'}} Product</mat-card-title>
+    <mat-card-content>
+        <form [formGroup]="productForm" (ngSubmit)="onSubmit()" noValidate>
+            <div class="form-grid">
+                <mat-form-field appearance="outline" class="full-span">
+                    <mat-label>Product Name</mat-label>
+                    <input matInput formControlName="name" placeholder="e.g. Amelia Johnson" />
+                    @if (productForm.controls.name.touched && productForm.controls.name.hasError('required')) {
+            <mat-error>Product name is required.</mat-error>
+          }
+          @if (productForm.controls.name.touched && productForm.controls.name.hasError('minlength')) {
+            <mat-error>Product name must be at least 2 characters.</mat-error>
+          }
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-span">
+          <mat-label>SKU</mat-label>
+          <input matInput formControlName="sku" placeholder="e.g. ABC-123" />
+          @if (productForm.controls.sku.touched && productForm.controls.sku.hasError('required')) {
+            <mat-error>SKU is required.</mat-error>
+          }
+          @if (productForm.controls.sku.touched && productForm.controls.sku.hasError('pattern')) {
+            <mat-error>Enter a valid SKU.</mat-error>
+          }
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-span">
+          <mat-label>Price</mat-label>
+          <input matInput formControlName="price" type="number" placeholder="e.g. 19.99" />
+          @if (productForm.controls.price.touched && productForm.controls.price.hasError('required')) {
+            <mat-error>Price is required.</mat-error>
+          }
+          @if (productForm.controls.price.touched && productForm.controls.price.hasError('min')) {
+            <mat-error>Price must be a positive value.</mat-error>
+          }
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Category</mat-label>
+          <mat-select formControlName="category">
+            @for (cat of categories; track cat) {
+              <mat-option [value]="cat">{{ cat }}</mat-option>
+            }
+          </mat-select>
+          @if (productForm.controls.category.touched && productForm.controls.category.hasError('required')) {
+            <mat-error>Category is required.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Stock Quantity</mat-label>
+          <input matInput type="number" step="1" min="0" formControlName="stockQuantity" />
+          @if (productForm.controls.stockQuantity.touched && productForm.controls.stockQuantity.hasError('required')) {
+            <mat-error>Stock quantity is required.</mat-error>
+          }
+          @if (productForm.controls.stockQuantity.touched && productForm.controls.stockQuantity.hasError('min')) {
+            <mat-error>Stock quantity cannot be negative.</mat-error>
+          }
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-span">
+          <mat-label>Description</mat-label>
+          <textarea matInput formControlName="description" rows="2" placeholder="Enter product description"></textarea>
+        </mat-form-field>
+            </div>
+            <div class="form-actions">
+        <a mat-button routerLink="/products">Cancel</a>
+        <button mat-flat-button color="primary" type="submit" >
+           {{isEditMode ? 'Update' : 'Add'}} Product
+        </button>
+      </div>
+        </form>
+    </mat-card-content>
+</mat-card>
