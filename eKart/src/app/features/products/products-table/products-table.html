@@ -6,13 +6,13 @@
 </app-page-header>
 
 <mat-card>
-  <!-- <div class="search-bar">
+  <div class="search-bar">
     <mat-form-field appearance="outline" class="search-field">
       <mat-label>Search products by name</mat-label>
-      <input matInput [formControl]="searchControl" placeholder="e.g. keyboard" />
+      <input matInput [formControl]="searchControl" placeholder="Search products..." />
       <mat-icon matPrefix>search</mat-icon>
     </mat-form-field>
-  </div> -->
+  </div>
 
   @if (loading) {
     <div class="loading-state">

@@ -12,18 +12,27 @@ import { RouterModule } from '@angular/router';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatCardModule } from '@angular/material/card';
 import { CommonModule } from '@angular/common';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { MatInputModule } from '@angular/material/input';
+import { switchMap } from 'rxjs/internal/operators/switchMap';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
 
 @Component({
   selector: 'app-products-table',
-  imports: [CommonModule,MatTableModule,
+  imports: [CommonModule,
+    RouterModule,
+    ReactiveFormsModule,
+    MatTableModule,
     MatPaginatorModule,
     MatSortModule,
     MatButtonModule,
     MatIconModule,
     MatCardModule,
-    MatProgressSpinnerModule,
+    MatFormFieldModule,
+    MatInputModule,
     MatChipsModule,
-    RouterModule,
+    MatProgressSpinnerModule,
     PageHeader],
   templateUrl: './products-table.html',
   styleUrl: './products-table.scss',
@@ -34,21 +43,39 @@ export class ProductsTable {
   displayedColumns = ['name', 'sku', 'price', 'stockQuantity','actions'];
   dataSource = new MatTableDataSource<Product>([]);
   loading :boolean = false;
+  searchControl = new FormControl('');
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
   ngOnInit() {
-    this.loading = true;
-    this.productService.getAllProducts().subscribe((products: any) => {
-      this.dataSource.data = products as Product[];
-      this.cdr.markForCheck();
-      //this.dataSource.data = []
-      //console.log('Fetched customers:', this.dataSource);
+    this.loadProducts('');
+    this.searchControl.valueChanges
+      .pipe(
+        debounceTime(250),
+        distinctUntilChanged(),
+        switchMap((term) => {
+          this.loading = true;
+          return this.productService.search(term);
+        })
+      )
+      .subscribe((products) => {
+        this.dataSource.data = products;
+        this.loading = false;
+        this.cdr.markForCheck();
+        if (this.paginator) {
+          this.paginator.firstPage();
+        }
+      });
+    }
+
+  loadProducts(term: string): void {
+    this.productService.search(term).subscribe((products) => {
+      this.dataSource.data = products;
       this.loading = false;
+      this.cdr.markForCheck();
     });
   }
-
    ngAfterViewInit(): void {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;

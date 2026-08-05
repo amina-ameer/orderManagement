@@ -20,9 +20,14 @@ export class ProductService {
     updateProduct(product: Product) {
         return this.http.put(`api/products/${product.id}`, product).pipe(catchError(this.handleError));
     }
-    
+
     getProductById(id: string) {
         return this.http.get(`api/products/${id}`).pipe(catchError(this.handleError));
+    }
+
+    search(term: string|null) {
+        const url = term ? `api/products?name=${term}` : 'api/products';
+        return this.http.get<Product[]>(url).pipe(catchError(this.handleError));
     }
 
     private handleError(error: any) {
