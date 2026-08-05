@@ -1,0 +1,21 @@
+.in-stock {
+  background: #e8f5e9 !important;
+  ::ng-deep.mdc-evolution-chip__text-label {
+    color: #2e7d32 !important;
+  }
+}
+
+.low-stock {
+  background: #fff3e0 !important;
+  ::ng-deep.mdc-evolution-chip__text-label {
+    color: #e65100 !important;
+  }
+}
+
+.out-of-stock {
+  background: #ffebee !important;
+
+  ::ng-deep.mdc-evolution-chip__text-label {
+    color: #c62828 !important;
+  }
+}
