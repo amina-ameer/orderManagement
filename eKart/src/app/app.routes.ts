@@ -50,5 +50,27 @@ export const routes: Routes = [
         (m) => m.ViewProductDetails
       ),
   },
+  {
+    path: 'orders',
+    loadComponent: () =>
+      import('./features/orders/order-table/order-table').then((m) => m.OrderTable),
+  },
+  {
+    path: 'orders/new',
+    loadComponent: () =>
+        import('./features/orders/order-form/order-form').then((m) => m.OrderForm),
+  },
+  {
+    path: 'orders/:id/edit',
+    loadComponent: () =>
+        import('./features/orders/order-form/order-form').then((m) => m.OrderForm),
+  },
+  {
+    path: 'orders/:id',
+    loadComponent: () =>
+      import('./features/orders/view-order-details/view-order-details').then(
+        (m) => m.ViewOrderDetails
+      ),
+  },
     { path: '**', redirectTo: 'dashboard' }
 ];

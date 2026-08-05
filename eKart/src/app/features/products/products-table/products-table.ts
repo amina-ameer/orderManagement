@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { PageHeader } from '../../../shared/components/page-header/page-header';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -37,7 +37,7 @@ import { debounceTime, distinctUntilChanged } from 'rxjs';
   templateUrl: './products-table.html',
   styleUrl: './products-table.scss',
 })
-export class ProductsTable {
+export class ProductsTable implements OnInit, AfterViewInit {
   constructor(private productService: ProductService,private cdr: ChangeDetectorRef) {}
 
   displayedColumns = ['name', 'sku', 'price', 'stockQuantity','actions'];

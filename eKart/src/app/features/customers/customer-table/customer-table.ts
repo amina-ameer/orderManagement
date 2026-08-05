@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { CustomerService } from '../../../core/services/customer.service';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { Customer } from '../../../core/models/customer.model';
@@ -28,7 +28,7 @@ import { RouterModule } from '@angular/router';
   templateUrl: './customer-table.html',
   styleUrl: './customer-table.scss',
 })
-export class CustomerTable {
+export class CustomerTable implements OnInit, AfterViewInit {
   constructor(private customerService: CustomerService,private cdr: ChangeDetectorRef) {}
   displayedColumns = ['fullName', 'email', 'phone', 'createdDate', 'actions'];
   dataSource = new MatTableDataSource<Customer>([]);

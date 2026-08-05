@@ -1,0 +1,89 @@
+<mat-card class="form-card order-form-card">
+    <form [formGroup]="orderForm" (ngSubmit)="onSubmit()" novalidate>
+        <div class="form-grid">
+            <mat-form-field appearance="outline" class="full-span">
+                <mat-label>Customer</mat-label>
+                <mat-select formControlName="customerId">
+                    @for (c of customers; track c.id) {
+                    <mat-option [value]="c.id">{{ c.fullName }} · {{ c.email }}</mat-option>
+                    }
+                </mat-select>
+                @if (orderForm.controls.customerId.touched && orderForm.controls.customerId.hasError('required')) {
+                <mat-error>Please select a customer.</mat-error>
+                }
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Status</mat-label>
+                <mat-select formControlName="status">
+                    @for (s of statuses; track s) {
+                    <mat-option [value]="s">{{ s }}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Shipping Address</mat-label>
+                <input matInput formControlName="shippingAddress" placeholder="Street, City, Country" />
+                @if (orderForm.controls.shippingAddress.touched &&
+                orderForm.controls.shippingAddress.hasError('required')) {
+                <mat-error>Shipping address is required.</mat-error>
+                }
+            </mat-form-field>
+        </div>
+        <mat-divider class="full-span"></mat-divider>
+
+        <div>
+            <h3 class="section-title first">Order Items</h3>
+            <button mat-stroked-button type="button" (click)="addItem()">
+                <mat-icon>add</mat-icon>
+                Add Item
+            </button>
+        </div>
+
+        <div formArrayName="items" class="items-list">
+            @for (item of items.controls; track item; let i = $index) {
+            <div [formGroupName]="i" class="item-row">
+                <mat-form-field appearance="outline" class="item-product">
+                    <mat-label>Product</mat-label>
+                    <mat-select formControlName="productId">
+                        @for (p of products; track p.id) {
+                        <mat-option [value]="p.id" [disabled]="p.stockQuantity === 0">
+                            {{ p.name }} ({{ p.sku }}) — {{ p.stockQuantity }} in stock
+                        </mat-option>
+                        }
+                    </mat-select>
+                    @if (item.get('productId')?.touched && item.get('productId')?.hasError('required')) {
+                    <mat-error>Select a product.</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="item-qty">
+                    <mat-label>Qty</mat-label>
+                    <input matInput type="number" min="1" formControlName="quantity" />
+                    @if (item.get('quantity')?.touched && item.get('quantity')?.hasError('min')) {
+                    <mat-error>Min 1</mat-error>
+                    }
+                </mat-form-field>
+                <div class="item-total-price">{{ itemTotalPrice(i) | currency }}</div>
+                <button mat-icon-button type="button" color="primary" [disabled]="items.length === 1"
+                    (click)="removeItem(i)" aria-label="Remove item">
+                    <mat-icon>delete</mat-icon>
+                </button>
+
+            </div>
+            }
+        </div>
+        <div class="totals">
+            <div class="totals-row grand-total">
+                <span>Total</span>
+                <span>{{ lineTotal | currency }}</span>
+            </div>
+        </div>
+        <div class="form-actions">
+            <a mat-button routerLink="/orders">Cancel</a>
+            <button mat-flat-button color="primary" type="submit">
+                Add Order
+            </button>
+        </div>
+    </form>
+</mat-card>
