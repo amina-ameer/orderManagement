@@ -1,4 +1,5 @@
 import { Customer } from "../models/customer.model";
+import { Order } from "../models/order.model";
 import { Product } from "../models/product.model";
 
 export const CUSTOMERS: Customer[] = [
@@ -124,5 +125,66 @@ export const PRODUCTS: Product[] = [
     description: 'Full HD 1080p webcam with auto light correction.',
     category: 'Accessories',
     createdDate: '2026-04-02T10:00:00.000Z'
+  }
+];
+
+function item(productId: string, productName: string, sku: string, unitPrice: number, quantity: number) {
+  return { productId, productName, sku, unitPrice, quantity, lineTotal: +(unitPrice * quantity).toFixed(2) };
+}
+export const ORDERS: Order[] = [
+  {
+    id: 'ord-3001',
+    orderNumber: 'ORD-2026-0001',
+    customerId: 'cus-1001',
+    customerName: 'Mohammed Ameer',
+    customerEmail: 'mohammed.ameer@example.com',
+    orderDate: '2026-06-01T09:00:00.000Z',
+    status: 'Delivered',
+    items: [
+      item('prd-2001', 'Wireless Mechanical Keyboard', 'WMK-100', 249.0, 1),
+      item('prd-2002', 'Ergonomic Wireless Mouse', 'EWM-200', 129.5, 1)
+    ],
+    total: 378.5,
+    shippingAddress: '12 Marina Walk, Dubai, UAE',
+  },
+  {
+    id: 'ord-3002',
+    orderNumber: 'ORD-2026-0002',
+    customerId: 'cus-1002',
+    customerName: 'Nooh Mohammed Ameer',
+    customerEmail: 'nooh.ameer@example.com',
+    orderDate: '2026-06-15T13:30:00.000Z',
+    status: 'Shipped',
+    items: [item('prd-2003', '27" 4K Monitor', 'MON-427', 1099.0, 2)],
+    total: 2198.0,
+    shippingAddress: '45 Sheikh Zayed Rd, Dubai, UAE'
+  },
+  {
+    id: 'ord-3003',
+    orderNumber: 'ORD-2026-0003',
+    customerId: 'cus-1003',
+    customerName: 'Sophia Al Farsi',
+    customerEmail: 'sophia.alfarsi@example.com',
+    orderDate: '2026-07-10T10:00:00.000Z',
+    status: 'Processing',
+    items: [
+      item('prd-2005', 'Noise Cancelling Headphones', 'NCH-500', 799.0, 1),
+      item('prd-2006', '1TB Portable SSD', 'SSD-1TB', 459.0, 1),
+      item('prd-2008', 'Webcam 1080p', 'CAM-108', 189.0, 1)
+    ],
+    total: 1447.0,
+    shippingAddress: '9 Al Wasl Rd, Dubai, UAE'
+  },
+  {
+    id: 'ord-3004',
+    orderNumber: 'ORD-2026-0004',
+    customerId: 'cus-1001',
+    customerName: 'Mohammed Ameer',
+    customerEmail: 'mohammed.ameer@example.com',
+    orderDate: '2026-07-28T16:45:00.000Z',
+    status: 'Pending',
+    items: [item('prd-2007', 'Standing Desk Converter', 'SDC-800', 649.0, 1)],
+    total: 649.0,
+    shippingAddress: '12 Marina Walk, Dubai, UAE',
   }
 ];
