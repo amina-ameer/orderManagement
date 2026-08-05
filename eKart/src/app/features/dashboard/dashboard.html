@@ -1,8 +1,31 @@
 <app-page-header [title]="'Dashboard'" [subtitle]="'Overview of products,customers and orders details'"></app-page-header>
 <div class="dashboard-container">
-    <app-card-item [cardTitle]="'Customers'" [cardSubtitle]="'Total Customers available'" [cardIcon]="'group'"></app-card-item>
+     @if (isLoading) {
+    <div class="loading-state">
+      <mat-spinner diameter="36"></mat-spinner>
+    </div>
+    } @else {
+    <app-card-item [cardTitle]="'Customers'" [cardSubtitle]="'Total Customers available'" [cardCount]="totalCustomers" [cardIcon]="'group'"></app-card-item>
 
-    <app-card-item [cardTitle]="'Products'" [cardSubtitle]="'Total Products available'" [cardIcon]="'inventory'"></app-card-item>
+    <app-card-item [cardTitle]="'Products'" [cardSubtitle]="'Total Products available'" [cardCount]="totalProducts" [cardIcon]="'inventory'"></app-card-item>
   
-    <app-card-item [cardTitle]="'Orders'" [cardSubtitle]="'Total Orders placed'" [cardIcon]="'receipt_long'"></app-card-item>
+    <app-card-item [cardTitle]="'Orders'" [cardSubtitle]="'Total Orders placed'" [cardCount]="totalOrders" [cardIcon]="'receipt_long'"></app-card-item>
+    }
+    <mat-card class="quick-links-card">
+    <h2 class="quick-header">Quick Actions</h2>
+    <div class="quick-links">
+      <a mat-stroked-button routerLink="/customers/new">
+        <mat-icon>person_add</mat-icon>
+        Add Customer
+      </a>
+      <a mat-stroked-button routerLink="/products/new">
+        <mat-icon>add_box</mat-icon>
+        Add Product
+      </a>
+      <a mat-stroked-button routerLink="/orders/new">
+        <mat-icon>add_shopping_cart</mat-icon>
+        Create Order
+      </a>
+    </div>
+  </mat-card>
 </div>  

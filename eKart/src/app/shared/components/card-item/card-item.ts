@@ -13,5 +13,6 @@ import { MatIconModule } from '@angular/material/icon';
 export class CardItem {
   cardTitle = input<string>('');
   cardSubtitle = input<string>('');
+  cardCount = input<number>();
   cardIcon = input<string>('');
 }
