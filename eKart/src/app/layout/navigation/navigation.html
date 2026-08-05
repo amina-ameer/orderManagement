@@ -12,16 +12,17 @@
     </mat-sidenav>
     <mat-sidenav-content>
         <mat-toolbar color="primary" class="toolbar">
-            <button matIconButton class="example-icon" aria-label="Example icon-button with menu icon"
-                (click)="sidenav.toggle()">
+            <button mat-icon-button (click)="sidenav.toggle()" aria-label="Toggle navigation">
                 <mat-icon class="brand-icon">shopping_bag</mat-icon>
             </button>
             <span class="toolbar-title">Order Management System</span>
             <span class="spacer"></span>
+            @if(!isHandset()){
             <button mat-button routerLink="/dashboard" routerLinkActive="active-link">Dashboard</button>
             <button mat-button routerLink="/customers" routerLinkActive="active-link">Customers</button>
             <button mat-button routerLink="/products" routerLinkActive="active-link">Products</button>
             <button mat-button routerLink="/orders" routerLinkActive="active-link">Orders</button>
+            }
         </mat-toolbar>
         <main class="main-container">
             <router-outlet></router-outlet>
