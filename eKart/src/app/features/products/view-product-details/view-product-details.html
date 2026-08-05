@@ -1,0 +1,44 @@
+@if (!product){
+<div class="loading-state">
+    <mat-spinner diameter="36"></mat-spinner>
+</div>
+}
+@else {
+<app-page-header title="{{product.name}}" [subtitle]="'View product details'" [showBack]="true"></app-page-header>
+<mat-card class="detail-card">
+    <div class="detail-grid">
+        <div class="detail-field">
+            <span class="label">Product Name</span>
+            <span class="value">{{ product.name }}</span>
+        </div>
+        <div class="detail-field">
+        <span class="label">SKU</span>
+        <span class="value">{{ product.sku }}</span>
+      </div>
+      <div class="detail-field">
+        <span class="label">Category</span>
+        <span class="value">{{ product.category || '—' }}</span>
+      </div>
+      <div class="detail-field">
+        <span class="label">Price</span>
+        <span class="value">{{ product.price | currency }}</span>
+      </div>
+      <div class="detail-field">
+        <span class="label">Stock Quantity</span>
+        <span class="value">
+          <mat-chip [ngClass]="stockClass(product.stockQuantity)" class="stock-chip">
+            {{ product.stockQuantity }}
+          </mat-chip>
+        </span>
+      </div>
+      <div class="detail-field">
+        <span class="label">Created Date</span>
+        <span class="value">{{ product.createdDate | date: 'medium' }}</span>
+      </div>
+      <div class="detail-field full-span">
+        <span class="label">Description</span>
+        <span class="value">{{ product.description || '—' }}</span>
+      </div>
+    </div>
+</mat-card>
+}

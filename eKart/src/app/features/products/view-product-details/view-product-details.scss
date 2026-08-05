@@ -1,0 +1,46 @@
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 2rem;
+  padding:1rem;
+}
+
+.detail-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.detail-field .label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.detail-field .value {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.in-stock {
+  background: #e8f5e9 !important;
+  ::ng-deep.mdc-evolution-chip__text-label {
+    color: #2e7d32 !important;
+  }
+}
+
+.low-stock {
+  background: #fff3e0 !important;
+  ::ng-deep.mdc-evolution-chip__text-label {
+    color: #e65100 !important;
+  }
+}
+
+.out-of-stock {
+  background: #ffebee !important;
+
+  ::ng-deep.mdc-evolution-chip__text-label {
+    color: #c62828 !important;
+  }
+}
