@@ -6,7 +6,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink, RouterModule } from '@angular/router';
 import { Product } from '../../../core/models/product.model';
 import { ProductService } from '../../../core/services/product.service';
 
@@ -16,7 +16,7 @@ const CATEGORIES = ['Accessories', 'Displays', 'Audio', 'Storage', 'Furniture', 
   selector: 'app-product-form',
   imports: [CommonModule,
     ReactiveFormsModule,
-    RouterModule,
+    RouterLink,
     MatFormFieldModule,
     MatInputModule,
     MatCardModule,
