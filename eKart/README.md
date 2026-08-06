@@ -18,6 +18,10 @@ From the project root:
 cd eKart
 npm install
 ```
+If its throwing dependency error while installing node modules use 
+```
+npm install --legacy-peer-deps
+```
 
 If you are working in the same setup as this project and need the mock backend package, install it as well:
 
