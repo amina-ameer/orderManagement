@@ -55,7 +55,11 @@ export class CutomerForm implements OnInit {
   }
 
   onSubmit() {
-    if (this.form.valid) {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    else{
       const newCustomer:Customer = {...this.form.value, id: this.generateUniqueId(), createdDate: new Date().toISOString() } as Customer;
       this.isEditMode ? this.updateCustomer(this.customerId,this.form.value) : this.createCustomer(newCustomer);
     }

@@ -106,7 +106,11 @@ export class OrderForm implements OnInit {
     }
   }
   onSubmit() {
-    if (this.orderForm.valid) {
+    if (this.orderForm.invalid) {
+      this.orderForm.markAllAsTouched();
+      return;
+    }
+    else {
       const formValue = this.orderForm.getRawValue();
       const orderItems = (formValue.items ?? []).map((item) => ({
         productId: item.productId,

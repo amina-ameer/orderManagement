@@ -63,7 +63,11 @@ export class ProductForm implements OnInit {
   }
 
    onSubmit() {
-      if (this.productForm.valid) {
+      if (this.productForm.invalid) {
+      this.productForm.markAllAsTouched();
+      return;
+    }
+    else {
         const newProduct:Product = {...this.productForm.value, id: this.generateUniqueId(), createdDate: new Date().toISOString() } as Product;
         this.isEditMode ? this.updateProduct(this.productId,this.productForm.value) : this.createProduct(newProduct);
       }
